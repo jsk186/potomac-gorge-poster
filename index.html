@@ -1,5 +1,240 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Potomac Gorge poster</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#474341;color:#f3ead6;font:18px/1.5 Georgia,serif;text-align:center}p{margin:0 1.5em}small{color:#ddd2bb}</style>
-</head><body><p>The Potomac River and its Gorge<br><small>Maps and methods coming soon.</small></p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Potomac River and Its Gorge</title>
+<meta name="description" content="A 48 × 24 in map of the Potomac Gorge, Difficult Run to Little Falls Dam, from topobathymetric lidar with sonar in the deep pools.">
+<meta property="og:title" content="The Potomac River and Its Gorge">
+<meta property="og:description" content="Bathymetry and topography from Difficult Run to Little Falls Dam: 2019 USGS topobathy lidar, with sonar in the deep pools.">
+<meta property="og:image" content="https://jsk186.github.io/potomac-gorge-poster/img/poster_thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #2b2926; --panel: #36332f; --line: #4a4641;
+    --fg: #ece5d6; --dim: #b9b0a0; --faint: #8f877a;
+    --water: #4cb4b4; --water-deep: #2b98b4; --tan: #bba87c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--page); color: var(--fg);
+         font: 400 17px/1.6 "Source Sans 3", system-ui, sans-serif; }
+  a { color: var(--water); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 72px 0 28px; text-align: center; }
+  .kicker { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
+  h1 { font: 600 clamp(34px, 6vw, 58px)/1.1 "Source Serif 4", Georgia, serif; margin: 0; letter-spacing: -.01em; }
+  .sub { font: italic 400 clamp(18px, 2.4vw, 23px)/1.4 "Source Serif 4", Georgia, serif; color: var(--dim); margin: 12px 0 0; }
+
+  .hero { margin: 36px auto 0; max-width: 1400px; padding: 0 16px; }
+  .hero button { all: unset; cursor: zoom-in; display: block; width: 100%; }
+  .hero img { display: block; width: 100%; height: auto; border-radius: 4px;
+              box-shadow: 0 18px 60px rgba(0,0,0,.45); }
+  .hint { text-align: center; color: var(--faint); font-size: 14px; margin: 12px 0 0; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 32px 0 8px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px;
+         border: 1px solid var(--line); color: var(--fg); background: var(--panel); }
+  .btn:hover { text-decoration: none; border-color: var(--tan); }
+  .btn.primary { background: var(--water-deep); border-color: var(--water-deep); color: #0f1a1c; }
+  .btn.primary:hover { background: var(--water); border-color: var(--water); }
+
+  section { padding: 56px 0 8px; }
+  h2 { font: 600 28px/1.2 "Source Serif 4", Georgia, serif; margin: 0 0 18px; }
+  .lede { font: 400 20px/1.6 "Source Serif 4", Georgia, serif; color: var(--fg); max-width: 760px; }
+  p { max-width: 760px; color: var(--dim); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px;
+           background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 28px; }
+  .stat { background: var(--panel); padding: 20px 18px; }
+  .stat b { display: block; font: 600 30px/1.1 "Source Serif 4", Georgia, serif; color: var(--fg); }
+  .stat span { font-size: 14px; color: var(--faint); }
+
+  .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 8px; }
+  figure { margin: 0; }
+  figure button { all: unset; cursor: zoom-in; display: block; width: 100%; box-sizing: border-box; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  figcaption { font-size: 14.5px; color: var(--faint); margin-top: 8px; line-height: 1.45; }
+  figcaption b { color: var(--dim); font-weight: 600; }
+  .wide { margin-top: 26px; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 8px 0 0; max-width: 820px; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 18px 46px; color: var(--dim); }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 30px; height: 30px; border-radius: 50%;
+                      border: 1px solid var(--tan); color: var(--tan); font: 600 14px/28px "Source Sans 3", sans-serif; text-align: center; }
+  .steps b { color: var(--fg); font-weight: 600; }
+
+  .sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 28px; margin-top: 6px; }
+  .sources div { border-top: 1px solid var(--line); padding-top: 10px; font-size: 15px; color: var(--dim); }
+  .sources b { display: block; color: var(--fg); font-weight: 600; }
+
+  footer { margin-top: 64px; padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
+
+  /* zoom viewer */
+  #viewer { position: fixed; inset: 0; background: rgba(18,17,15,.97); display: none; z-index: 10; overflow: hidden;
+            touch-action: none; cursor: grab; }
+  #viewer.open { display: block; }
+  #viewer img { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none;
+                max-width: none; will-change: transform; }
+  #viewer .bar { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 2; }
+  #viewer .bar button { all: unset; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; text-align: center;
+                        font: 400 22px/40px "Source Sans 3", sans-serif; color: var(--fg); background: rgba(54,51,47,.9); }
+  #viewer .note { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: var(--faint); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="kicker">A 48 × 24 inch map · 1:8160</p>
+  <h1>The Potomac River and Its Gorge</h1>
+  <p class="sub">Bathymetry and topography from Difficult Run to Little Falls Dam</p>
+</header>
+
+<div class="hero">
+  <button data-zoom="img/poster_web.jpg" aria-label="Open the poster in the zoom viewer">
+    <img src="img/poster_web.jpg" width="6000" height="3016" alt="The poster: the Potomac Gorge from Difficult Run to Little Falls Dam, with the riverbed coloured by depth, a longitudinal profile and ten cross-sections.">
+  </button>
+  <p class="hint">Click to zoom and pan</p>
+</div>
+
+<div class="wrap">
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/jsk186/potomac-gorge-poster/releases/latest">Download the full-resolution poster</a>
+    <a class="btn" href="methods.html">Read the methods</a>
+  </div>
+
+  <section id="about">
+    <h2>The river below Great Falls</h2>
+    <p class="lede">Below Great Falls the Potomac drops through a narrow bedrock gorge of rapids, islands and deep pools. This map shows that reach as one continuous surface: the riverbed coloured by depth, the banks and islands shaded by their relief.</p>
+    <p>Most of the map comes from the 2019 USGS topobathymetric lidar survey, whose green laser reaches through clear, shallow water to the riverbed. In the deepest pools the laser found no bottom. Those gaps are hatched on the map. Where a small sonar, drifted from a kayak in December 2026, reached them, the hatching carries its soundings.</p>
+    <div class="stats">
+      <div class="stat"><b>7.5 mi</b><span>of river, Difficult Run to below Little Falls Dam</span></div>
+      <div class="stat"><b>82 ft</b><span>deepest sonar sounding, below the American Legion Bridge</span></div>
+      <div class="stat"><b>19 ft</b><span>deepest riverbed the lidar measured</span></div>
+      <div class="stat"><b>0.5 m</b><span>grid, from about 0.7 m lidar point spacing</span></div>
+    </div>
+  </section>
+
+  <section id="details">
+    <h2>Up close</h2>
+    <p>The print is 28,800 pixels wide, so the detail holds up at arm’s length. These crops are at full print resolution, about 2 inches across on the poster.</p>
+    <div class="details">
+      <figure>
+        <button data-zoom="img/detail_bridge.jpg" aria-label="Zoom the American Legion Bridge detail"><img src="img/detail_bridge.jpg" width="2000" height="1250" alt="The deep channel at the American Legion Bridge, hatched where the lidar found no bottom, with sonar depths in feet." loading="lazy"></button>
+        <figcaption><b>American Legion Bridge.</b> The laser found no bottom in the deep channel (hatched). The numbers are sonar depths in feet.</figcaption>
+      </figure>
+      <figure>
+        <button data-zoom="img/detail_sycamore.jpg" aria-label="Zoom the Sycamore Island detail"><img src="img/detail_sycamore.jpg" width="2000" height="1250" alt="Sycamore Island and the riverbed around it, coloured by depth." loading="lazy"></button>
+        <figcaption><b>Sycamore Island.</b> Bars, scour channels and bedrock ribs, from pale shallows to deep blue. The C &amp; O Canal and towpath run along the Maryland bank.</figcaption>
+      </figure>
+      <figure>
+        <button data-zoom="img/detail_dam.jpg" aria-label="Zoom the Little Falls Dam detail"><img src="img/detail_dam.jpg" width="2000" height="1250" alt="Little Falls Dam, with the deep pool above it and shallow rocky water below." loading="lazy"></button>
+        <figcaption><b>Little Falls Dam.</b> The deep pool above the crest and the shallow, rocky basin below it, each measured from its own water surface.</figcaption>
+      </figure>
+    </div>
+    <figure class="wide">
+      <button data-zoom="figures/fig6_longitudinal_profile.jpg" aria-label="Zoom the longitudinal profile"><img src="figures/fig6_longitudinal_profile.jpg" width="2200" height="535" alt="Longitudinal profile of the river surface and bottom by river mile." loading="lazy"></button>
+      <figcaption><b>Longitudinal profile.</b> River surface and bottom along the deepest channel, by river mile from Difficult Run. Sonar points fill the deep stretch around the bridge.</figcaption>
+    </figure>
+    <figure class="wide">
+      <button data-zoom="figures/fig5_cross_sections_D_J.jpg" aria-label="Zoom the cross-sections"><img src="figures/fig5_cross_sections_D_J.jpg" width="2400" height="616" alt="Cross-sections D to J, Maryland to Virginia shoreline." loading="lazy"></button>
+      <figcaption><b>Cross-sections.</b> Shoreline to shoreline at the lettered lines on the map, at true horizontal scale and 25× vertical.</figcaption>
+    </figure>
+  </section>
+
+  <section id="method">
+    <h2>How it was made</h2>
+    <ol class="steps">
+      <li><b>Lidar to a riverbed surface.</b> Ground and bathymetry points from the 2019 survey, checked class by class and flight line by flight line, gridded at 0.5 m.</li>
+      <li><b>One water level.</b> Depths are measured from the river surface as it stands at 3 ft on the Little Falls gage, the level during the lidar flights. Flight lines with a bad water surface were left out.</li>
+      <li><b>Honest gaps.</b> Where the laser found no bottom, the map says so with hatching instead of inventing a bed. Two false “bottoms” made of water-column returns were removed.</li>
+      <li><b>Sonar in the deep pools.</b> A consumer CHIRP sonar was drifted through the voids and corrected to the same water level with a backwater model. Raw echoes showed a rock strike, and every deep reading after it was dropped.</li>
+      <li><b>Cartography.</b> Shaded relief, a depth ramp for water, contours on land, traced streams, and labels set along their features. It was all rendered in Python, on a phone.</li>
+    </ol>
+    <p>The full write-up covers data sources, every processing choice, the checks behind them and the known limits: <a href="methods.html">Methods</a>.</p>
+  </section>
+
+  <section id="sources">
+    <h2>Data</h2>
+    <div class="sources">
+      <div><b>USGS 2019 Topobathy Lidar</b>Potomac River, MD, via NOAA Digital Coast. Land, riverbed and water heights; tree cover.</div>
+      <div><b>Sonar soundings</b>Deeper MAX CHIRP, December 2026. Depths in the lidar voids.</div>
+      <div><b>USGS 3DEP</b>1 m elevation for the relief beyond the survey.</div>
+      <div><b>USGS NHD, GNIS</b>Streams and place names.</div>
+      <div><b>© OpenStreetMap contributors</b>Islands, canal, roads, locator map.</div>
+      <div><b>USGS gage 01646500</b>Little Falls stage and flow, which set the depth datum.</div>
+    </div>
+  </section>
+
+  <footer>
+    Map and sonar soundings by James Kurtz · © 2026, CC BY-NC 4.0; commercial use by permission · Not for navigation
+  </footer>
+</div>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Zoom viewer">
+  <div class="bar">
+    <button id="zin" aria-label="Zoom in">+</button>
+    <button id="zout" aria-label="Zoom out">−</button>
+    <button id="zclose" aria-label="Close">×</button>
+  </div>
+  <img id="vimg" alt="">
+  <p class="note">Scroll or pinch to zoom · drag to pan · Esc to close</p>
+</div>
+
+<script>
+(() => {
+  const v = document.getElementById("viewer"), im = document.getElementById("vimg");
+  let s = 1, x = 0, y = 0, fit = 1;
+  const apply = () => { im.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+  const clampPan = () => {
+    const w = im.naturalWidth * s, h = im.naturalHeight * s, W = innerWidth, H = innerHeight;
+    x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, x));
+    y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, y));
+  };
+  const zoomAt = (f, cx, cy) => {
+    const ns = Math.min(Math.max(s * f, fit), 1.5);
+    x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; clampPan(); apply();
+  };
+  const open = src => {
+    const fitNow = () => {
+      fit = Math.min(innerWidth / im.naturalWidth, innerHeight / im.naturalHeight);
+      s = fit; x = 0; y = 0; clampPan(); apply();
+    };
+    v.classList.add("open"); document.body.style.overflow = "hidden";
+    if (im.getAttribute("src") === src && im.complete && im.naturalWidth) fitNow();
+    else { im.onload = fitNow; im.src = src; }
+  };
+  const close = () => { v.classList.remove("open"); document.body.style.overflow = ""; };
+  document.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => open(b.dataset.zoom)));
+  document.getElementById("zclose").onclick = close;
+  document.getElementById("zin").onclick = () => zoomAt(1.6, innerWidth / 2, innerHeight / 2);
+  document.getElementById("zout").onclick = () => zoomAt(1 / 1.6, innerWidth / 2, innerHeight / 2);
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  v.addEventListener("wheel", e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+  const pts = new Map(); let last = null, lastD = 0;
+  v.addEventListener("pointerdown", e => { if (e.target.closest(".bar")) return; v.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); last = null; });
+  v.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
+    const p = [...pts.values()];
+    if (p.length === 1) {
+      if (last) { x += e.clientX - last.x; y += e.clientY - last.y; clampPan(); apply(); }
+      last = { x: e.clientX, y: e.clientY };
+    } else if (p.length === 2) {
+      const d = Math.hypot(p[0].clientX - p[1].clientX, p[0].clientY - p[1].clientY);
+      const cx = (p[0].clientX + p[1].clientX) / 2, cy = (p[0].clientY + p[1].clientY) / 2;
+      if (lastD) zoomAt(d / lastD, cx, cy);
+      lastD = d; last = null;
+    }
+  });
+  const up = e => { pts.delete(e.pointerId); lastD = 0; last = null; };
+  v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up);
+  v.addEventListener("dblclick", e => zoomAt(2, e.clientX, e.clientY));
+  addEventListener("resize", () => { if (v.classList.contains("open")) { fit = Math.min(innerWidth / im.naturalWidth, innerHeight / im.naturalHeight); clampPan(); apply(); } });
+})();
+</script>
+</body>
+</html>
